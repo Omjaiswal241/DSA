@@ -2,15 +2,14 @@ class Solution {
     public boolean exist(char[][] board, String word) {
         int n=board.length;
         int m=board[0].length;
-        int visited[][]=new int[n][m];
         for(int i=0;i<n;i++)
         {
             for(int j=0;j<m;j++)
             {
-                char z=board[i][j];
-                if(z==word.charAt(0))
+                char x=board[i][j];
+                if(x==word.charAt(0))
                 {
-                    boolean res=helper(board,0,i,j,visited,word);
+                    boolean res=solve(board,i,j,0,word,new boolean[n][m]);
                     if(res)
                     {
                         return true;
@@ -20,22 +19,22 @@ class Solution {
         }
         return false;
     }
-    public boolean helper(char [][]board,int idx,int r,int c,int [][]visited,String word)
+    public boolean solve(char board[][],int i,int j,int cnt,String word,boolean visited[][])
     {
-        if(idx==word.length())
+        if(cnt==word.length())
         {
             return true;
         }
-        if(r<0 || c<0 || r>=board.length || c>=board[0].length || visited[r][c]==1 || board[r][c]!=word.charAt(idx))
+        if(i<0 || j<0 || i>=board.length || j>=board[0].length || visited[i][j] || board[i][j]!=word.charAt(cnt))
         {
             return false;
         }
-        visited[r][c]=1;
-        boolean top=helper(board,idx+1,r-1,c,visited,word);
-        boolean left=helper(board,idx+1,r,c-1,visited,word);
-        boolean down=helper(board,idx+1,r+1,c,visited,word);
-        boolean right=helper(board,idx+1,r,c+1,visited,word);
-        visited[r][c]=0;
+        visited[i][j]=true;
+        boolean top=solve(board,i-1,j,cnt+1,word,visited);
+        boolean left=solve(board,i,j-1,cnt+1,word,visited);
+        boolean down=solve(board,i+1,j,cnt+1,word,visited);
+        boolean right=solve(board,i,j+1,cnt+1,word,visited);
+        visited[i][j]=false;
         return top || left || down || right;
     }
 }
