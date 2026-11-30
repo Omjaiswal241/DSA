@@ -1,36 +1,36 @@
 class Solution {
     public boolean wordBreak(String s, List<String> wordDict) {
-        int n=s.length();
-        int dp[]=new int[n];
+        int dp[]=new int[s.length()];
         Arrays.fill(dp,-1);
         HashSet<String> hs=new HashSet<>();
-        for(String i:wordDict)
+        for(String str:wordDict)
         {
-            hs.add(i);
+            hs.add(str);
         }
-        return helper(s,hs,0,dp)==1;
+        return helper(s,hs,dp,0);
     }
-    public int helper(String s,HashSet<String> hs,int idx,int dp[])
+    public boolean helper(String s,HashSet<String> hs,int dp[],int idx)
     {
         if(idx==s.length())
         {
-            return 1;
+            return true;
         }
         if(dp[idx]!=-1)
         {
-            return dp[idx];
+            return dp[idx]==1;
         }
-        for(int i=idx;i<s.length();i++)
+        for(int i=idx+1;i<=s.length();i++)
         {
-            if(hs.contains(s.substring(idx,i+1)))
+            if(hs.contains(s.substring(idx,i)))
             {
-                dp[idx]=helper(s,hs,i+1,dp);
-            }
-            if(dp[idx]==1)
-            {
-                return dp[idx];
+                boolean res=helper(s,hs,dp,i);
+                dp[idx]=(res)?1:0;
+                if(res)
+                {
+                    return res;
+                }
             }
         }
-        return dp[idx]=0;
+        return false;
     }
 }
