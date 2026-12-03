@@ -8,7 +8,7 @@ class Solution {
             for(int i=0;i<sb.length();i++)
             {
                 int val=(int)(sb.charAt(i));
-                char next=(val==122)?'z':(char)(val+1);
+                char next=(val==122)?'a':(char)(val+1);
                 attached.append(next);
             }
             sb.append(attached);
