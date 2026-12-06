@@ -1,56 +1,59 @@
 class Solution {
-    int MAX_WIDTH;
-    int n;
+    int MAXWIDTH;
     public List<String> fullJustify(String[] words, int maxWidth) {
-        n=words.length;
-        MAX_WIDTH=maxWidth;
+        List<String> res=new ArrayList<>();
+        MAXWIDTH=maxWidth;
         int i=0;
-        List<String> li=new ArrayList<>();
+        int n=words.length;
         while(i<n)
         {
-            int lettercount=words[i].length();
-            int gaddhe=0;
+            int length=words[i].length();
+            int gap=0;
             int j=i+1;
-            while(j<n && lettercount+words[j].length()+gaddhe+1<=MAX_WIDTH)
+            while(j<n && length+gap+1+words[j].length()<=maxWidth)
             {
-                lettercount+=words[j].length();
-                gaddhe+=1;
+                length+=words[j].length();
+                gap++;
                 j++;
             }
-            int remaining=MAX_WIDTH-lettercount;
-            int space=gaddhe==0?0:remaining/gaddhe;
-            int extraspace=gaddhe==0?0:remaining%gaddhe;
+            int remaining=maxWidth-length;
+            int space=(gap==0)?0:remaining/gap;
+            int extragap=(gap==0)?0:remaining%gap;
             if(j==n)
             {
                 space=1;
-                extraspace=0;
+                extragap=0;
             }
-            li.add(solve(words,i,j,space,extraspace));
+            res.add(solve(words,i,j,extragap,space));
             i=j;
         }
-        return li;
+        return res;
     }
-    public String solve(String words[],int i,int j,int space,int extraspace)
+    public String solve(String[] words,int i,int j,int extragap,int space)
     {
         StringBuilder sb=new StringBuilder();
         for(int f=i;f<j;f++)
         {
             sb.append(words[f]);
-            if(f!=j-1)
+            int k=0;
+            if(f==j-1)
             {
-                for(int spaces=space;spaces>0;spaces--)
-                {
-                    sb.append(" ");
-                }
-                if(extraspace-->0)
-                {
-                    sb.append(" ");
-                }
+                continue;
+            }
+            while(k<space)
+            {
+                sb.append(' ');
+                k++;
+            }
+            if(extragap>0)
+            {
+                sb.append(' ');
+                extragap--;
             }
         }
-        while(sb.length()<MAX_WIDTH)
+        while(sb.length()<MAXWIDTH)
         {
-            sb.append(" ");
+            sb.append(' ');
         }
         return sb.toString();
     }
