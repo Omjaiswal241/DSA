@@ -8,16 +8,18 @@ class Solution {
         }
         for(int i=0;i<connections.size();i++)
         {
-            adj.get(connections.get(i).get(0)).add(connections.get(i).get(1));
-            adj.get(connections.get(i).get(1)).add(connections.get(i).get(0));
+            int u=connections.get(i).get(0);
+            int v=connections.get(i).get(1);
+            adj.get(u).add(v);
+            adj.get(v).add(u);
         }
         int dt[]=new int[n];
         int low[]=new int[n];
-        List<List<Integer>> bridges=new ArrayList<>();
-        dfs(0,-1,new boolean[n],adj,dt,low,bridges);
-        return bridges;
+        List<List<Integer>> res=new ArrayList<>();
+        dfs(0,-1,adj,new boolean[n],dt,low,res);
+        return res;
     }
-    public void dfs(int node,int pnode,boolean visited[],List<List<Integer>> adj,int dt[],int low[],List<List<Integer>> bridges)
+    public void dfs(int node,int pnode,List<List<Integer>> adj,boolean visited[],int dt[],int low[],List<List<Integer>> res)
     {
         visited[node]=true;
         dt[node]=low[node]=timer++;
@@ -29,19 +31,19 @@ class Solution {
             }
             if(visited[nbr]==false)
             {
-                dfs(nbr,node,visited,adj,dt,low,bridges);
-                low[node]=Math.min(low[node],low[nbr]);
+                dfs(nbr,node,adj,visited,dt,low,res);
+                low[node]=Math.min(low[nbr],low[node]);
                 if(low[nbr]>dt[node])
                 {
                     List<Integer> temp=new ArrayList<>();
                     temp.add(node);
                     temp.add(nbr);
-                    bridges.add(new ArrayList<>(temp));
+                    res.add(new ArrayList<>(temp));
                 }
             }
             else
             {
-                low[node]=Math.min(dt[nbr],low[node]);
+                low[node]=Math.min(low[node],dt[nbr]);
             }
         }
     }
