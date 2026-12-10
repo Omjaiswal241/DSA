@@ -1,20 +1,20 @@
 class Solution {
     public int leastInterval(char[] tasks, int n) {
         PriorityQueue<Integer> pq=new PriorityQueue<>((a,b)->Integer.compare(b,a));
-        int hash[]=new int[26];
-        for(int i=0;i<tasks.length;i++)
+        int t=tasks.length;
+        int freq[]=new int[26];
+        int res=0;
+        for(int i=0;i<t;i++)
         {
-            char x=tasks[i];
-            hash[x-'A']++;
+            freq[tasks[i]-'A']++;
         }
         for(int i=0;i<26;i++)
         {
-            if(hash[i]!=0)
+            if(freq[i]!=0)
             {
-                pq.add(hash[i]);
+                pq.add(freq[i]);
             }
         }
-        int res=0;
         while(pq.size()!=0)
         {
             List<Integer> li=new ArrayList<>();
@@ -22,9 +22,9 @@ class Solution {
             {
                 if(pq.size()!=0)
                 {
-                    int freq=pq.poll();
-                    freq--;
-                    li.add(freq);
+                    int f=pq.poll();
+                    f--;
+                    li.add(f);
                 }
             }
             for(int i=0;i<li.size();i++)
