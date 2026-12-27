@@ -7,35 +7,39 @@ class Solution {
             hm.put(x,hm.getOrDefault(x,0)+1);
         }
         int i=0,j=0;
-        int cnt=t.length();
         int n=s.length();
-        String res="";
-        int len=Integer.MAX_VALUE;
+        int cnt=t.length();
+        int min_idx=-1;
+        int min=Integer.MAX_VALUE;
         while(i<n)
         {
             char x=s.charAt(i);
-            if(hm.getOrDefault(x,0)>0)
+            if(hm.containsKey(x) && hm.get(x)>0)
             {
-            cnt--;
+                cnt--;
+                hm.put(x,hm.get(x)-1);
             }
-            hm.put(x,hm.getOrDefault(x,0)-1);
-            while(cnt==0)
+            else
             {
-                if(len>(i-j+1))
+                hm.put(x,hm.getOrDefault(x,0)-1);
+            }
+            while(j<=i && cnt==0)
+            {
+                if(min>(i-j+1))
                 {
-                    len=(i-j+1);
-                    res=s.substring(j,i+1);
+                    min=i-j+1;
+                    min_idx=j;
                 }
-                char y=s.charAt(j);
-                hm.put(y,hm.get(y)+1);
+                char ch=s.charAt(j);
+                hm.put(ch,hm.get(ch)+1);
                 j++;
-                if(hm.get(y)>0)
+                if(hm.get(ch)>0)
                 {
                     cnt++;
                 }
             }
             i++;
         }
-        return res;
+        return (min_idx==-1)?"":s.substring(min_idx,min_idx+min);
     }
 }
